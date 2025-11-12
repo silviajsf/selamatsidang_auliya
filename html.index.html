@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Auliya Eka 💕</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --pink: #ff6b9d;
+            --purple: #9d4edd;
+            --blue: #4cc9f0;
+            --yellow: #ffd166;
+            --light: #fff9fb;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #fff9fb 0%, #e8f4f8 100%);
+            color: #333;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            text-align: center;
+            padding: 40px 20px;
+            background: linear-gradient(135deg, var(--pink) 0%, var(--purple) 100%);
+            color: white;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        header::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%23ffffff" fill-opacity="0.1" d="M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,112C672,96,768,96,864,112C960,128,1056,160,1152,160C1248,160,1344,128,1392,112L1440,96L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>');
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .header-content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+        
+        .subtitle {
+            font-size: 1.3rem;
+            opacity: 0.9;
+            margin-bottom: 20px;
+        }
+        
+        .countdown {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 30px 0;
+        }
+        
+        .countdown-item {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 15px;
+            border-radius: 10px;
+            min-width: 80px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .countdown-number {
+            font-size: 2rem;
+            font-weight: 700;
+        }
+        
+        .countdown-label {
+            font-size: 0.9rem;
+            margin-top: 5px;
+        }
+        
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+        
+        @media (max-width: 768px) {
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .card-title {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: var(--purple);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .card-title i {
+            color: var(--pink);
+        }
+        
+        .message {
+            line-height: 1.7;
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+        
+        .highlight {
+            background: linear-gradient(120deg, #ffe6ee 0%, #ffffff 100%);
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            margin: 20px 0;
+            font-size: 1.2rem;
+            border-left: 5px solid var(--pink);
+        }
+        
+        .playlist-container {
+            margin-top: 20px;
+        }
+        
+        .playlist {
+            background: #282828;
+            border-radius: 12px;
+            padding: 20px;
+            color: white;
+            margin-top: 15px;
+        }
+        
+        .playlist-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+        
+        .playlist-cover {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--pink) 0%, var(--purple) 100%);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+        }
+        
+        .playlist-info h3 {
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+        }
+        
+        .playlist-info p {
+            opacity: 0.7;
+            font-size: 0.9rem;
+        }
+        
+        .playlist-tracks {
+            margin-top: 15px;
+        }
+        
+        .track {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px;
+            border-radius: 6px;
+            transition: background 0.2s;
+        }
+        
+        .track:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        .track-number {
+            width: 20px;
+            text-align: center;
+            opacity: 0.7;
+        }
+        
+        .track-title {
+            flex: 1;
+        }
+        
+        .game-container {
+            background: linear-gradient(135deg, var(--pink) 0%, var(--purple) 100%);
+            border-radius: 15px;
+            padding: 25px;
+            color: white;
+            text-align: center;
+        }
+        
+        .game-title {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+        }
+        
+        .game-board {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            max-width: 400px;
+            margin: 0 auto 20px;
+        }
+        
+        .memory-card {
+            aspect-ratio: 1;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            transform-style: preserve-3d;
+        }
+        
+        .memory-card.flipped {
+            background: rgba(255, 255, 255, 0.9);
+            color: var(--purple);
+            transform: rotateY(180deg);
+        }
+        
+        .memory-card.matched {
+            background: var(--yellow);
+            color: var(--purple);
+            transform: scale(0.95);
+        }
+        
+        .game-info {
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+        
+        .game-btn {
+            background: var(--yellow);
+            color: var(--purple);
+            border: none;
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .game-btn:hover {
+            background: #ffcc00;
+            transform: scale(1.05);
+        }
+        
+        .motivation-section {
+            background: linear-gradient(135deg, #ffe6ee 0%, #ffffff 100%);
+            border-radius: 15px;
+            padding: 30px;
+            margin: 30px 0;
+            text-align: center;
+        }
+        
+        .motivation-title {
+            font-size: 1.8rem;
+            color: var(--purple);
+            margin-bottom: 20px;
+        }
+        
+        .motivation-text {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+        
+        .motivation-btn {
+            background: var(--pink);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .motivation-btn:hover {
+            background: #ff4d8d;
+            transform: scale(1.05);
+        }
+        
+        .quotes-section {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin: 30px 0;
+            text-align: center;
+        }
+        
+        .quote {
+            font-size: 1.3rem;
+            line-height: 1.6;
+            margin-bottom: 15px;
+            font-style: italic;
+        }
+        
+        .quote-author {
+            color: var(--purple);
+            font-weight: 600;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 40px;
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        .signature {
+            margin-top: 20px;
+            font-style: italic;
+            color: var(--pink);
+            font-weight: 500;
+            font-size: 1.1rem;
+        }
+        
+        .floating-hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9999;
+        }
+        
+        .heart {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: var(--pink);
+            transform: rotate(45deg);
+            opacity: 0;
+        }
+        
+        .heart:before, .heart:after {
+            content: '';
+            width: 20px;
+            height: 20px;
+            background: var(--pink);
+            border-radius: 50%;
+            position: absolute;
+        }
+        
+        .heart:before {
+            top: -10px;
+            left: 0;
+        }
+        
+        .heart:after {
+            top: 0;
+            left: -10px;
+        }
+        
+        .photo-frame {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, var(--blue) 0%, var(--purple) 100%);
+            border-radius: 15px;
+            margin: 20px 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .photo-frame::before {
+            content: "📸 Foto bersama Auliya Eka";
+            position: absolute;
+            z-index: 1;
+        }
+        
+        .photo-frame::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%23ffffff" fill-opacity="0.1" d="M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,112C672,96,768,96,864,112C960,128,1056,160,1152,160C1248,160,1344,128,1392,112L1440,96L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>');
+            background-size: cover;
+        }
+        
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: var(--pink);
+            opacity: 0;
+            z-index: 9999;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-hearts" id="heartsContainer"></div>
+    
+    <div class="container">
+        <header>
+            <div class="header-content">
+                <h1>For Auliya Eka 💕</h1>
+                <p class="subtitle">Semoga sidangmu lancar dan semua impianmu tercapai!</p>
+                
+                <div class="countdown">
+                    <div class="countdown-item">
+                        <div class="countdown-number" id="days">00</div>
+                        <div class="countdown-label">Hari</div>
+                    </div>
+                    <div class="countdown-item">
+                        <div class="countdown-number" id="hours">00</div>
+                        <div class="countdown-label">Jam</div>
+                    </div>
+                    <div class="countdown-item">
+                        <div class="countdown-number" id="minutes">00</div>
+                        <div class="countdown-label">Menit</div>
+                    </div>
+                    <div class="countdown-item">
+                        <div class="countdown-number" id="seconds">00</div>
+                        <div class="countdown-label">Detik</div>
+                    </div>
+                </div>
+            </div>
+        </header>
+        
+        <div class="content-grid">
+            <div class="card">
+                <h2 class="card-title"><i class="fas fa-heart"></i> Ucapan dari Hati</h2>
+                
+                <p class="message">Hai Auliya! Semoga sidang besok lancar ya! Kamu pasti bisa ngejawab semua pertanyaan dosen dengan tenang dan percaya diri.</p>
+                
+                <p class="message">Udah belajar mati-matian, pasti hasilnya bakal memuaskan. Semoga semua usahamu selama ini dibalas dengan nilai yang oke punya!</p>
+                
+                <div class="highlight">
+                    Tenang aja, kamu itu pinter dan pasti bisa melewatinya dengan baik. Good luck buat sidangnya! 🎓✨
+                </div>
+                
+                <p class="message">Setelah sidang selesai, kita rayain yuk! You deserve it after all your hard work!</p>
+                
+                <div class="photo-frame"></div>
+            </div>
+            
+            <div class="card">
+                <h2 class="card-title"><i class="fas fa-music"></i> Playlist Semangat</h2>
+                <p>Dengerin playlist ini biar makin semangat dan percaya diri:</p>
+                
+                <div class="playlist-container">
+                    <div class="playlist">
+                        <div class="playlist-header">
+                            <div class="playlist-cover">
+                                <i class="fab fa-spotify"></i>
+                            </div>
+                            <div class="playlist-info">
+                                <h3>Semangat Auliya!</h3>
+                                <p>Playlist • 12 lagu</p>
+                            </div>
+                        </div>
+                        
+                        <div class="playlist-tracks">
+                            <div class="track">
+                                <div class="track-number">1</div>
+                                <div class="track-title">Eye of the Tiger - Survivor</div>
+                            </div>
+                            <div class="track">
+                                <div class="track-number">2</div>
+                                <div class="track-title">Roar - Katy Perry</div>
+                            </div>
+                            <div class="track">
+                                <div class="track-number">3</div>
+                                <div class="track-title">Fight Song - Rachel Platten</div>
+                            </div>
+                            <div class="track">
+                                <div class="track-number">4</div>
+                                <div class="track-title">Hall of Fame - The Script</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <a href="https://open.spotify.com/playlist/4yQkZzSaS9EF6R92PqtqTb?si=j7AGBAmMQmu9XNm2OR4lww&pi=erf3PrvzRe6SN" target="_blank" style="display: inline-block; margin-top: 15px; background: #1DB954; color: white; padding: 10px 20px; border-radius: 50px; text-decoration: none; font-weight: 600;">
+                        <i class="fab fa-spotify"></i> Putar di Spotify
+                    </a>
+                </div>
+            </div>
+            
+            <div class="card">
+                <h2 class="card-title"><i class="fas fa-star"></i> Doa & Harapan</h2>
+                
+                <p class="message">Semoga semua yang kamu pelajari selama ini bisa keluar dengan lancar pas sidang.</p>
+                
+                <p class="message">Semoga dosen pengujinya baik-baik dan nanya hal-hal yang kamu kuasai.</p>
+                
+                <div class="highlight">
+                    <i class="fas fa-heart"></i> Semoga kamu tenang, percaya diri, dan bisa nunjukin yang terbaik!
+                </div>
+                
+                <p class="message">Pokoknya semoga semuanya berjalan sesuai rencana dan kamu lulus dengan nilai yang memuaskan!</p>
+            </div>
+            
+            <div class="game-container">
+                <h2 class="game-title"><i class="fas fa-gamepad"></i> Game Cari Pasangan</h2>
+                <p>Temukan pasangan yang cocok! Biar refreshing bentar.</p>
+                
+                <div class="game-info" id="gameStatus">Temukan semua pasangan</div>
+                
+                <div class="game-board" id="gameBoard">
+                    <!-- Kartu akan di-generate oleh JavaScript -->
+                </div>
+                
+                <div class="game-info">Waktu: <span id="gameTime">0</span> detik | Pasangan: <span id="pairsFound">0</span>/8</div>
+                
+                <button class="game-btn" id="restartGame">Main Lagi</button>
+            </div>
+        </div>
+        
+        <div class="motivation-section">
+            <h2 class="motivation-title">Kata-Kata Penyemangat</h2>
+            <p class="motivation-text" id="motivationText">Klik tombol di bawah buat dapetin semangat baru!</p>
+            <button class="motivation-btn" id="newMotivation">Kasih Semangat!</button>
+        </div>
+        
+        <div class="quotes-section">
+            <h2 class="motivation-title">Quotes Buat Auliya</h2>
+            <div class="quote" id="quoteText">"Percaya sama prosesnya, hasilnya pasti akan sepadan dengan usaha yang udah kamu lakukan."</div>
+            <div class="quote-author" id="quoteAuthor">- Semangat Terus Ya! -</div>
+            <button class="motivation-btn" id="newQuote" style="margin-top: 15px;">Quote Lainnya</button>
+        </div>
+        
+        <footer>
+            <p>Dibuat dengan 💕 buat nemenin kamu lewatin masa-masa sidang</p>
+            <p class="signature">- Semoga lancar terus, Auliya! -</p>
+        </footer>
+    </div>
+
+    <script>
+        // Countdown Timer
+        function updateCountdown() {
+            const targetDate = new Date('November 12, 2025 09:00:00').getTime();
+            const now = new Date().getTime();
+            const timeLeft = targetDate - now;
+            
+            if (timeLeft > 0) {
+                const days = Math.floor(timeLeft / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((timeLeft % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((timeLeft % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((timeLeft % (1000 * 60)) / 1000);
+                
+                document.getElementById('days').textContent = days.toString().padStart(2, '0');
+                document.getElementById('hours').textContent = hours.toString().padStart(2, '0');
+                document.getElementById('minutes').textContent = minutes.toString().padStart(2, '0');
+                document.getElementById('seconds').textContent = seconds.toString().padStart(2, '0');
+            } else {
+                document.querySelector('.countdown').innerHTML = '<div style="font-size: 1.5rem;">Yeay! Hari sidang udah tiba! Semangat! 💕</div>';
+            }
+        }
+        
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+        
+        // Memory Game
+        const gameBoard = document.getElementById('gameBoard');
+        const gameStatus = document.getElementById('gameStatus');
+        const restartButton = document.getElementById('restartGame');
+        const gameTimeElement = document.getElementById('gameTime');
+        const pairsFoundElement = document.getElementById('pairsFound');
+        
+        const cardValues = [
+            '💕', '🎓', '✨', '🌟', '🎉', '🥳', '💫', '🎯',
+            '💕', '🎓', '✨', '🌟', '🎉', '🥳', '💫', '🎯'
+        ];
+        
+        let flippedCards = [];
+        let matchedPairs = 0;
+        let gameTime = 0;
+        let timerInterval;
+        let gameActive = false;
+        
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+            return array;
+        }
+        
+        function initializeGame() {
+            gameBoard.innerHTML = '';
+            flippedCards = [];
+            matchedPairs = 0;
+            gameTime = 0;
+            gameActive = true;
+            
+            clearInterval(timerInterval);
+            timerInterval = setInterval(() => {
+                if (gameActive) {
+                    gameTime++;
+                    gameTimeElement.textContent = gameTime;
+                }
+            }, 1000);
+            
+            const shuffledCards = shuffleArray([...cardValues]);
+            
+            shuffledCards.forEach((value, index) => {
+                const card = document.createElement('div');
+                card.className = 'memory-card';
+                card.dataset.value = value;
+                card.dataset.index = index;
+                card.innerHTML = '<span style="opacity: 0;">?</span>';
+                
+                card.addEventListener('click', () => flipCard(card));
+                gameBoard.appendChild(card);
+            });
+            
+            updateGameStatus();
+        }
+        
+        function flipCard(card) {
+            if (!gameActive || flippedCards.length === 2 || card.classList.contains('flipped') || card.classList.contains('matched')) {
+                return;
+            }
+            
+            card.classList.add('flipped');
+            card.innerHTML = card.dataset.value;
+            flippedCards.push(card);
+            
+            if (flippedCards.length === 2) {
+                checkForMatch();
+            }
+            
+            updateGameStatus();
+        }
+        
+        function checkForMatch() {
+            const [card1, card2] = flippedCards;
+            const isMatch = card1.dataset.value === card2.dataset.value;
+            
+            if (isMatch) {
+                card1.classList.add('matched');
+                card2.classList.add('matched');
+                matchedPairs++;
+                
+                if (matchedPairs === cardValues.length / 2) {
+                    gameActive = false;
+                    clearInterval(timerInterval);
+                    gameStatus.textContent = 'Horee! Kamu menang! 🎉';
+                    createHearts();
+                }
+            } else {
+                setTimeout(() => {
+                    card1.classList.remove('flipped');
+                    card2.classList.remove('flipped');
+                    card1.innerHTML = '<span style="opacity: 0;">?</span>';
+                    card2.innerHTML = '<span style="opacity: 0;">?</span>';
+                }, 1000);
+            }
+            
+            setTimeout(() => {
+                flippedCards = [];
+            }, 1000);
+        }
+        
+        function updateGameStatus() {
+            pairsFoundElement.textContent = matchedPairs;
+        }
+        
+        restartButton.addEventListener('click', initializeGame);
+        
+        // Motivation Generator
+        const motivationText = document.getElementById('motivationText');
+        const newMotivationBtn = document.getElementById('newMotivation');
+        
+        const motivations = [
+            "Kamu itu lebih kuat dari yang kamu kira!",
+            "Percaya diri aja, kamu pasti bisa!",
+            "Semua usaha kerasmu bakal terbayar lunas!",
+            "Jangan nervous, kamu udah siap kok!",
+            "Ini cuma sidang, kamu pasti bisa ngelewatinnya!",
+            "Santai aja, yang penting udah berusaha maksimal!",
+            "Kamu keren! Jangan lupa itu!",
+            "Semangat terus! Besok udah selesai sidangnya!"
+        ];
+        
+        function getRandomMotivation() {
+            const randomIndex = Math.floor(Math.random() * motivations.length);
+            return motivations[randomIndex];
+        }
+        
+        newMotivationBtn.addEventListener('click', () => {
+            motivationText.textContent = getRandomMotivation();
+            createHearts();
+        });
+        
+        // Quotes Generator
+        const quoteText = document.getElementById('quoteText');
+        const quoteAuthor = document.getElementById('quoteAuthor');
+        const newQuoteBtn = document.getElementById('newQuote');
+        
+        const quotes = [
+            { text: "Percaya sama prosesnya, hasilnya pasti akan sepadan dengan usaha yang udah kamu lakukan.", author: "Semangat Terus Ya!" },
+            { text: "Kegagalan adalah kesempatan untuk memulai lagi dengan lebih pintar.", author: "Henry Ford" },
+            { text: "Jangan takut gagal, takutlah tidak pernah mencoba.", author: "Unknown" },
+            { text: "Kamu tidak perlu menjadi hebat untuk memulai, tapi kamu harus memulai untuk menjadi hebat.", author: "Zig Ziglar" },
+            { text: "Yang penting bukan seberapa cepat, tapi seberapa jauh kamu melangkah.", author: "Unknown" },
+            { text: "Sukses adalah jumlah dari usaha kecil yang diulang hari demi hari.", author: "Robert Collier" }
+        ];
+        
+        function getRandomQuote() {
+            const randomIndex = Math.floor(Math.random() * quotes.length);
+            return quotes[randomIndex];
+        }
+        
+        newQuoteBtn.addEventListener('click', () => {
+            const quote = getRandomQuote();
+            quoteText.textContent = quote.text;
+            quoteAuthor.textContent = "- " + quote.author + " -";
+        });
+        
+        // Floating Hearts Effect
+        function createHearts() {
+            const heartsContainer = document.getElementById('heartsContainer');
+            
+            for (let i = 0; i < 15; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'heart';
+                
+                const size = Math.random() * 20 + 10;
+                heart.style.width = size + 'px';
+                heart.style.height = size + 'px';
+                
+                const startX = Math.random() * window.innerWidth;
+                heart.style.left = startX + 'px';
+                heart.style.top = window.innerHeight + 'px';
+                
+                const color = Math.random() > 0.5 ? 'var(--pink)' : 'var(--purple)';
+                heart.style.background = color;
+                heart.style.opacity = '0.7';
+                
+                heartsContainer.appendChild(heart);
+                
+                const animation = heart.animate([
+                    { transform: 'translateY(0) rotate(0deg)', opacity: 0.7 },
+                    { transform: `translateY(-${window.innerHeight + 100}px) rotate(${Math.random() * 360}deg)`, opacity: 0 }
+                ], {
+                    duration: Math.random() * 3000 + 2000,
+                    easing: 'cubic-bezier(0.215, 0.61, 0.355, 1)'
+                });
+                
+                animation.onfinish = () => {
+                    heart.remove();
+                };
+            }
+        }
+        
+        // Initial setup
+        window.addEventListener('load', () => {
+            initializeGame();
+            motivationText.textContent = getRandomMotivation();
+            
+            const quote = getRandomQuote();
+            quoteText.textContent = quote.text;
+            quoteAuthor.textContent = "- " + quote.author + " -";
+            
+            // Create some initial hearts
+            setTimeout(createHearts, 1000);
+            setInterval(createHearts, 5000);
+        });
+    </script>
+</body>
+</html>
